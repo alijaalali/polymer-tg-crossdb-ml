@@ -32,12 +32,12 @@ descriptor levels). No proprietary or restricted data is used.
 |---|---|
 | `01_within_polymer_disagreement.py` | Within-polymer $T_g$ disagreement across independently reported measurements (multi-source rows); anchors the measurement/curation-noise floor against external metrology literature. |
 | `02_sitest_matrix_reanalysis.py` | Reanalysis of the benchmark's own published cross-test matrix by source-provenance group (shared-parent vs. independent sources). |
-| `03_train_all_models.py` | Core benchmarking run: 14 model families x 4 feature levels x 4 validation designs (random, Tg-quantile extrapolation, KMeans-cluster, source cross-test). Submit via `03_train_all_models.pbs`; every later script reuses its predictions instead of refitting. |
-| `04_uq_aleatoric_epistemic.py` | Gaussian-process aleatoric/epistemic uncertainty decomposition and calibration, per validation design. Submit via `04_uq_aleatoric_epistemic.pbs`. |
+| `03_train_all_models.py` | Core benchmarking run: 14 model families x 4 feature levels x 4 validation designs (random, Tg-quantile extrapolation, KMeans-cluster, source cross-test); every later script reuses its predictions instead of refitting. |
+| `04_uq_aleatoric_epistemic.py` | Gaussian-process aleatoric/epistemic uncertainty decomposition and calibration, per validation design. |
 | `05_latent_space_duplicate_detection.py` | Latent-space nearest-neighbor duplicate detection and a leakage-exclusion robustness check. |
 | `06_expanded_metrics_recompute.py` | Recomputes the full standing metric set (MAE, RMSE, R-squared, MAPE, SMAPE, MSLE, MASE, MAD) for every model/split/feature-level combination. |
 | `07_subgroup_failure_pareto_compute.py` | Polymer-class and curator-reliability-class subgroup error analysis; Pareto/scaling-frontier computation. |
-| `08_phase3_batch.py` | Sensitivity, SHAP, learning curves, calibrated noise-injection robustness (all four validation designs), bias-variance decomposition, and hyperparameter sensitivity sweep. Submit via `08_phase3_batch.pbs`. |
+| `08_phase3_batch.py` | Sensitivity, SHAP, learning curves, calibrated noise-injection robustness (all four validation designs), bias-variance decomposition, and hyperparameter sensitivity sweep. |
 | `09_consolidate_figures_tables.py` | Consolidates scripts 01-08 into the manuscript's draft tables and figures. |
 | `10_additional_figures.py` | Additional figures surfacing results that were computed earlier but not yet visualized. |
 
@@ -53,6 +53,6 @@ Python 3.11, with `pandas`, `numpy`, `scikit-learn`, `lightgbm`, `xgboost`,
 ## Compute
 
 `03_train_all_models.py`, `04_uq_aleatoric_epistemic.py`, and
-`08_phase3_batch.py` are the three real-compute steps; the matching `.pbs`
-files show the job configuration used (PBS, 1 node, 4-8 CPUs). All other
+`08_phase3_batch.py` are the three real-compute steps (run on a
+single-node batch job with 4-8 CPUs in the original work). All other
 scripts run in well under a minute.

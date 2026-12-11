@@ -164,21 +164,24 @@ if __name__ == "__main__":
 
 def fig_leakage_comparison():
     d = json.load(open(SESS / "latent_space_duplicate_analysis.json"))["random_split_leakage_test"]
-    fig, axes = plt.subplots(1, 2, figsize=(8, 4.5))
-    labels = ["With near-duplicate\nleakage (all test points)", "Excluding leaky\nnear-duplicate test points"]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 5.5))
+    labels = ["With leakage", "Excluding leakage"]
     mae = [d["with_duplicates_mean_MAE"], d["without_leaky_near_duplicates_mean_MAE"]]
     r2 = [d["with_duplicates_mean_R2"], d["without_leaky_near_duplicates_mean_R2"]]
     axes[0].bar(labels, mae, color=["tab:blue", "tab:orange"])
-    axes[0].set_ylabel("MAE (K)")
+    axes[0].set_ylabel("MAE (K)", fontsize=13)
     axes[0].set_ylim(25, 27)
+    axes[0].tick_params(axis="both", labelsize=12)
     axes[1].bar(labels, r2, color=["tab:blue", "tab:orange"])
-    axes[1].set_ylabel("$R^2$")
+    axes[1].set_ylabel("$R^2$", fontsize=13)
     axes[1].set_ylim(0.88, 0.89)
+    axes[1].tick_params(axis="both", labelsize=12)
     fig.suptitle(f"Random-split performance with vs.\\ without the {d['total_excluded_as_leaky_across_folds']} "
                  f"leaky near-duplicate test points ({100*d['fraction_of_all_test_points_excluded']:.2f}% of all test points)\n"
-                 "-- near-duplicate leakage does not explain the random-split headline number")
+                 "-- near-duplicate leakage does not explain the random-split headline number",
+                 fontsize=12)
     plt.tight_layout()
-    fig.savefig(FIG / "SX_leakage_comparison.png", bbox_inches="tight")
+    fig.savefig(FIG / "SX_leakage_comparison.png", bbox_inches="tight", dpi=200)
     plt.close(fig)
     print("leakage_comparison done")
 
