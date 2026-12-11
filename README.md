@@ -1,7 +1,4 @@
-# Decomposing Generalization Failure in Cross-Database Machine-Learning Prediction of Polymer Glass Transition Temperature
-
-Code and data for the manuscript (Ali Jalali, Amir H. Mohammadi), submitted
-to *Digital Discovery* (RSC).
+# Polymer Tg Cross-Database ML Benchmark Reanalysis
 
 ## What this is
 
