@@ -29,7 +29,7 @@ def main():
         orig_metrics[["model", "feature_level", "split_design", "fold", "fit_predict_seconds"]],
         on=["model", "feature_level", "split_design", "fold"], how="left",
     )
-    df = pd.read_csv(HERE.parent / "data" / "pilot" / "LAMALAB_CURATED_Tg.csv")
+    df = pd.read_csv(HERE.parent / "data" / "LAMALAB_CURATED_Tg.csv")
 
     meta = df[["meta.polymer_class", "meta.reliability"]].reset_index().rename(
         columns={"index": "row_index"}

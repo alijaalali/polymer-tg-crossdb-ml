@@ -3,7 +3,7 @@ Analyze the 279 PolyMetriX-curated polymers that have >1 independently
 reported Tg value (meta.tg_values), compare the empirical within-polymer
 disagreement to literature interlaboratory reproducibility limits.
 
-Input: data/pilot/LAMALAB_CURATED_Tg.csv (Zenodo record 15210035,
+Input: data/LAMALAB_CURATED_Tg.csv (Zenodo record 15210035,
 Kunchapu & Jablonka, npj Comput. Mater. 11, 312 (2025), CC-BY-4.0).
 Output: data/session/within_polymer_disagreement.json
 """
@@ -14,7 +14,7 @@ import statistics
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATA_CSV = HERE.parent / "data" / "pilot" / "LAMALAB_CURATED_Tg.csv"
+DATA_CSV = HERE.parent / "data" / "LAMALAB_CURATED_Tg.csv"
 OUT_JSON = HERE.parent / "data" / "session" / "within_polymer_disagreement.json"
 
 

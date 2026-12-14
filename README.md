@@ -35,8 +35,9 @@ descriptor levels). No proprietary or restricted data is used.
 | `06_expanded_metrics_recompute.py` | Recomputes the full standing metric set (MAE, RMSE, R-squared, MAPE, SMAPE, MSLE, MASE, MAD) for every model/split/feature-level combination. |
 | `07_subgroup_failure_pareto_compute.py` | Polymer-class and curator-reliability-class subgroup error analysis; Pareto/scaling-frontier computation. |
 | `08_phase3_batch.py` | Sensitivity, SHAP, learning curves, calibrated noise-injection robustness (all four validation designs), bias-variance decomposition, and hyperparameter sensitivity sweep. |
-| `09_consolidate_figures_tables.py` | Consolidates scripts 01-08 into the manuscript's draft tables and figures. |
+| `09_consolidate_figures_tables.py` | Consolidates scripts 01-08 into a full set of summary tables and figures. |
 | `10_additional_figures.py` | Additional figures surfacing results that were computed earlier but not yet visualized. |
+| `11_influence_cleaning.py` | Cook's-distance training-data influence-cleaning check: flags the most statistically influential training points and refits each literature-source held-out fold without them. |
 
 `common.py` holds shared utilities: feature-column selection by level, the
 model registry (all 14 families), the full metric set, and the four

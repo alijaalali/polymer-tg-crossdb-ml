@@ -4,8 +4,8 @@ Reanalysis of the already-published PolyMetriX cross-test matrix
 (2025), CC-BY-4.0). The matrix values below were read directly off the
 published heatmap (data/pilot/polymetrix_SI.pdf, page 2) -- they are
 PolyMetriX's own numbers, not re-derived here; this script only reanalyzes
-them. Re-verify the transcription against the PDF before quoting in the
-manuscript.
+them. Re-verify the transcription against the PDF before relying on it
+elsewhere.
 
 Tests the hypothesis the PolyMetriX authors themselves raised but did not
 quantify (SI Fig. 1 caption, verbatim): "Certain dataset pairs, such as
@@ -130,7 +130,7 @@ def main():
     }
 
     result = {
-        "source_citation": "Kunchapu & Jablonka, PolyMetriX: an ecosystem for digital polymer chemistry, npj Comput. Mater. 11, 312 (2025), doi:10.1038/s41524-025-01823-y, Supplementary Fig. 1 (CC-BY-4.0). Matrix values transcribed by hand from the published heatmap -- re-verify before manuscript use.",
+        "source_citation": "Kunchapu & Jablonka, PolyMetriX: an ecosystem for digital polymer chemistry, npj Comput. Mater. 11, 312 (2025), doi:10.1038/s41524-025-01823-y, Supplementary Fig. 1 (CC-BY-4.0). Matrix values transcribed by hand from the published heatmap -- re-verify before further use.",
         "group_summaries": groups,
         "core_finding": finding,
     }

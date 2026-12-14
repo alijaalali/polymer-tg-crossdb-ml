@@ -9,7 +9,7 @@ across every analysis.
 import numpy as np
 import pandas as pd
 
-DATA_CSV = "data/pilot/LAMALAB_CURATED_Tg.csv"
+DATA_CSV = "data/LAMALAB_CURATED_Tg.csv"
 TARGET_COL = "labels.Exp_Tg(K)"
 RANDOM_STATE = 42
 
@@ -148,7 +148,7 @@ def compute_all_metrics(y_true, y_pred, y_train_for_mase=None, n_features=None):
     # wrong for i.i.d. data (sorted-adjacent values are nearly identical by
     # construction, making the naive error spuriously tiny and MASE/RMSSE
     # spuriously huge, e.g. MASE~244 instead of the expected O(1) range) --
-    # caught during manuscript SI-table assembly and fixed here; the
+    # caught during results-table assembly and fixed here; the
     # training-mean baseline is the one correct for plain i.i.d. regression.
     if y_train_for_mase is not None and len(y_train_for_mase) > 1:
         yt = np.asarray(y_train_for_mase, dtype=float)

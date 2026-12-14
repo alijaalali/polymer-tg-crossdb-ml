@@ -9,10 +9,9 @@ instead of re-fitting from scratch.
 Run modes:
   --quick   : small subsample (n=400), 1 split (random), 3 fast models only.
               A smoke test, not the real result.
-  (default) : full run. Intended to be submitted via PBS
-              (scripts/03_train_all_models.pbs) rather than run interactively,
-              since it trains 14 models across 4 feature levels and 4 split
-              designs.
+  (default) : full run. Intended to be submitted as a batch job rather
+              than run interactively, since it trains 14 models across
+              4 feature levels and 4 split designs.
 
 Outputs (under data/session/):
   model_predictions_long.csv  -- one row per (model, feature_level,
@@ -172,7 +171,7 @@ def main():
         model_subset = MODEL_NAMES
         print(f"FULL RUN: n={len(df)}, feature_levels={feature_levels}, "
               f"splits={splits}, models={model_subset}", flush=True)
-        print("This should be running under PBS, not the login node.", flush=True)
+        print("This should be running as a batch job, not interactively.", flush=True)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     suffix = "_quick" if args.quick else ""

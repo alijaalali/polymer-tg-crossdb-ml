@@ -1,0 +1,58 @@
+{
+  "n_total": 7367,
+  "n_flagged_top1pct": 74,
+  "by_source": {
+    "GREA": {
+      "n_test": 7170,
+      "n_removed_from_training": 1,
+      "mae_with_flagged": 66.30146610878671,
+      "r2_with_flagged": 0.4200505115085046,
+      "mae_without_flagged": 67.01049530450963,
+      "r2_without_flagged": 0.40530528978748537
+    },
+    "Qiu": {
+      "n_test": 152,
+      "n_removed_from_training": 73,
+      "mae_with_flagged": 25.358126096491247,
+      "r2_with_flagged": 0.669518213625515,
+      "mae_without_flagged": 25.62187357456147,
+      "r2_without_flagged": 0.6633865659298256
+    },
+    "Xie": {
+      "n_test": 21,
+      "n_removed_from_training": 74,
+      "mae_with_flagged": 29.05451111111065,
+      "r2_with_flagged": 0.4646556913058555,
+      "mae_without_flagged": 27.918738095237813,
+      "r2_without_flagged": 0.5009640667978276
+    },
+    "Schrodinger": {
+      "n_test": 15,
+      "n_removed_from_training": 74,
+      "mae_with_flagged": 21.62951888888869,
+      "r2_with_flagged": 0.8617861900110428,
+      "mae_without_flagged": 20.201794444444083,
+      "r2_without_flagged": 0.88709212983713
+    },
+    "Nguyen": {
+      "n_test": 7,
+      "n_removed_from_training": 74,
+      "mae_with_flagged": 54.796657142856965,
+      "r2_with_flagged": 0.12297129304352084,
+      "mae_without_flagged": 54.089014285714164,
+      "r2_without_flagged": 0.19703224684803067
+    },
+    "Uchicago": {
+      "n_test": 2,
+      "n_removed_from_training": 74,
+      "mae_with_flagged": 53.89126666666499,
+      "r2_with_flagged": -20.71360187040004,
+      "mae_without_flagged": 52.293758333331624,
+      "r2_without_flagged": -19.56478145335282
+    }
+  },
+  "mean_mae_with_flagged": 41.83859100246654,
+  "mean_mae_without_flagged": 41.1892790062998,
+  "mean_r2_with_flagged": -3.029103328484267,
+  "mean_r2_without_flagged": -2.818500192358753
+}

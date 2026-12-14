@@ -1,7 +1,7 @@
 """
 Consolidates every analysis run so far (scripts 01-08) into a full set of
-draft tables (CSV + Markdown, under data/session/tables/) and figures (PNG,
-under data/session/figures/) for the manuscript draft.
+tables (CSV + Markdown, under data/session/tables/) and figures (PNG,
+under data/session/figures/) summarizing the full pipeline.
 
 Each item below is deliberately chosen to carry UNIQUE information not
 shown by any other item -- see the one-line "UNIQUE:" note on each. Items
@@ -103,7 +103,7 @@ def table_metrology_anchor():
 # TABLE 3: Main model benchmark -- all 14 models x 4 split designs,
 # combined feature level (the headline feature set). UNIQUE: the single
 # reference table for "how well does each model do, under each split
-# design" -- the paper's primary results table.
+# design" -- the primary results table.
 # ============================================================
 def table_main_benchmark():
     df = pd.read_csv(SESS / "model_metrics_expanded.csv")
@@ -202,7 +202,7 @@ def fig_within_polymer_disagreement():
     worst = d["worst_15_disagreements"]
     by_rel = d["by_reliability_class"]
 
-    df = pd.read_csv(HERE.parent / "data" / "pilot" / "LAMALAB_CURATED_Tg.csv")
+    df = pd.read_csv(HERE.parent / "data" / "LAMALAB_CURATED_Tg.csv")
     import ast
     stds = []
     rels = []
