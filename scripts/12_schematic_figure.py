@@ -48,10 +48,11 @@ _, _, w1, hh1, cx1, cy1 = box((2.6, y1), 10.8, h1,
 # ---- Row 2: two parallel tracks ----
 y2 = 11.55
 h2b = 1.6
-_, _, w2, h2, cx2, cy2 = box((0.3, y2), 7.4, h2b,
+W2, G2 = 7.15, 1.1
+_, _, w2, h2, cx2, cy2 = box((0.3, y2), W2, h2b,
     "Reanalysis of PolyMetriX's own\npublished pre-merge cross-test matrix\n(9 source datasets)",
     GRAY2, fontsize=14.5)
-_, _, w3, h3, cx3, cy3 = box((8.3, y2), 7.4, h2b,
+_, _, w3, h3, cx3, cy3 = box((0.3 + W2 + G2, y2), W2, h2b,
     "14-model benchmark, 4 validation\ndesigns (random, cluster,\nproperty-extrapolation, literature-source)",
     GRAY2, fontsize=14.5)
 
@@ -61,10 +62,10 @@ arrow((cx1 + 1.5, cy1 - h1 / 2), (cx3, cy3 + h2b / 2), connectionstyle="arc3,rad
 # ---- Row 3: results of each track ----
 y3 = 9.2
 h3b = 1.65
-_, _, w4, h4, cx4, cy4 = box((0.3, y3), 7.4, h3b,
+_, _, w4, h4, cx4, cy4 = box((0.3, y3), W2, h3b,
     "3 of 4 'shared Bicerano parent'\nsources show the anomaly;\nthe 4th does not (21~K tier)",
     GREEN, fontsize=14.5)
-_, _, w5, h5, cx5, cy5 = box((8.3, y3), 7.4, h3b,
+_, _, w5, h5, cx5, cy5 = box((0.3 + W2 + G2, y3), W2, h3b,
     "In-distribution R²=0.73–0.84 drops\nhard under literature-source and\nproperty-extrapolation designs",
     RED, fontsize=14.5)
 
@@ -93,13 +94,14 @@ arrow((cx6, cy6 - h4b / 2), (cx7, cy7 + h5b / 2))
 # ---- Bottom row: three corroborating-robustness-check boxes ----
 y6 = 0.3
 h6b = 1.9
-_, _, w8, h8, cx8, cy8 = box((0.2, y6), 4.9, h6b,
+W3, G3 = 4.5, 0.9
+_, _, w8, h8, cx8, cy8 = box((0.3, y6), W3, h6b,
     "Learning curves confirm\nthis is not a\ndata-scarcity problem",
     DARKBLUE, fontsize=14)
-_, _, w9, h9, cx9, cy9 = box((5.55, y6), 4.9, h6b,
+_, _, w9, h9, cx9, cy9 = box((0.3 + W3 + G3, y6), W3, h6b,
     "Feature richness helps\nrandom splits but hurts\ngenuine cross-source extrapolation",
     DARKBLUE, fontsize=14)
-_, _, w10, h10, cx10, cy10 = box((10.9, y6), 4.9, h6b,
+_, _, w10, h10, cx10, cy10 = box((0.3 + 2 * (W3 + G3), y6), W3, h6b,
     "Removing influential training\npoints does not narrow\nthe cross-source gap",
     DARKBLUE, fontsize=14)
 
