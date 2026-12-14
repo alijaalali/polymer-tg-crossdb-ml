@@ -38,6 +38,7 @@ descriptor levels). No proprietary or restricted data is used.
 | `09_consolidate_figures_tables.py` | Consolidates scripts 01-08 into a full set of summary tables and figures. |
 | `10_additional_figures.py` | Additional figures surfacing results that were computed earlier but not yet visualized. |
 | `11_influence_cleaning.py` | Cook's-distance training-data influence-cleaning check: flags the most statistically influential training points and refits each literature-source held-out fold without them. |
+| `12_schematic_figure.py` | Produces the study-design overview figure. |
 
 `common.py` holds shared utilities: feature-column selection by level, the
 model registry (all 14 families), the full metric set, and the four
